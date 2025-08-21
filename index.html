@@ -49,7 +49,7 @@
             box-shadow: 0 2px 18px rgba(0,0,0,0.07);
             display: flex; 
             align-items: center; 
-            justify-content: center; /* Center the links */
+            justify-content: center;
             padding: 0.7rem 3.2rem;
             transition: background 0.2s, box-shadow 0.3s;
             backdrop-filter: blur(7px);
@@ -63,6 +63,8 @@
         nav .links { 
             display: flex; 
             gap: 2rem; 
+            flex-wrap: wrap; 
+            justify-content: center;
         }
 
         nav .links a {
@@ -108,29 +110,26 @@
             width: 100vw;
             height: 100vh;
             overflow: auto;
+            position: absolute;
+            top: 0; 
+            left: 0;
             display: none;
             align-items: center;
             justify-content: center;
-            position: absolute;
-            top: 0; left: 0;
-            transition: opacity 0.66s cubic-bezier(.65,.05,.36,1);
             opacity: 0;
-            z-index: 2;
+            pointer-events: none;
+            z-index: 1;
             background: transparent;
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+            transform: scale(0.95) translateX(50px);
         }
-
+        
         .main-section.active {
             display: flex;
             opacity: 1;
             z-index: 2;
-            position: absolute;
             pointer-events: auto;
-            animation: sectionFadeIn 0.85s cubic-bezier(.72,0,.3,1.36);
-        }
-
-        @keyframes sectionFadeIn {
-            from { opacity: 0; filter: blur(6px) brightness(1.2); }
-            to { opacity: 1; filter: blur(0) brightness(1);}
+            transform: scale(1) translateX(0);
         }
 
         .hero {
@@ -231,7 +230,6 @@
             padding: 0 2em; 
         }
 
-        /* Helper class to center grid items for sports section */
         .grid-center-aligned {
             display: grid;
             grid-template-columns: 1fr;
@@ -358,12 +356,17 @@
             nav { flex-direction: column; padding: 0.5rem 1rem; }
             nav .links { gap: 1.2rem; }
             .grid {
-                /* On smaller screens, switch to a 2x2 grid */
                 grid-template-columns: repeat(2, 1fr);
-                padding: 0 1em; /* Adjust padding for smaller screens */
+                padding: 0 1em;
             }
             .grid-center-aligned {
                 grid-template-columns: 1fr;
+            }
+            .card .desc {
+                opacity: 1;
+                pointer-events: auto;
+                transform: translateY(0);
+                margin-top: 0.5em;
             }
         }
 
@@ -388,8 +391,8 @@
             <a href="#about" class="nav-link"><svg width="18" height="18"><use href="#user"></use></svg> <span>About Me</span></a>
             <a href="#hobbies" class="nav-link"><svg width="18" height="18"><use href="#gamepad"></use></svg> <span>Hobbies</span></a>
             <a href="#favorites" class="nav-link"><svg width="18" height="18"><use href="#heart"></use></svg> <span>Favorites</span></a>
-            <a href="#sports" class="nav-link"><svg width="18" height="18"><use href="#karate"></use></svg> <span>Sports</span></a>
-            <a href="#funfacts" class="nav-link"><svg width="18" height="18"><use href="#star"></use></svg> <span>Fun Facts</span></a>
+            <a href="#sports" class="nav-link"><svg width="18" height="18"><use href="#karate"/></svg> <span>Sports</span></a>
+            <a href="#funfacts" class="nav-link"><svg width="18" height="18"><use href="#star"/></svg> <span>Fun Facts</span></a>
         </div>
     </nav>
     <svg style="display:none">
@@ -424,7 +427,7 @@
                 <h2>About Me</h2>
                 <p>
                     Hi! I’m Ramuel C. Aguila.<br>
-                    I'm a 19 yrs old only child from Kumintang Ilaya, Batangas City, where I was raised by my loving grandmother. My mother, a solo parent, has shown me incredible strength, while my lola has given me a foundation of unconditional love. My life has been shaped by the power and dedication of these two amazing women. As the saying goes, "A mother's love is a force of nature, and a grandmother's love is its gentle warmth."
+                    I'm a 19 yrs old only child from Kumintang Ilaya, Batangas City, where I was raised by my loving grandmother. My mother, a solo parent, has shown me incredible strength, while my lola has given me a foundation of unconditional love. My life has been shaped by the power and dedication of these two amazing women. As the saying goes, A mother's love is a force of nature, and a grandmother's love is its gentle warmth.
                 </p>
             </div>
         </div>
@@ -556,22 +559,46 @@
         // Section navigation logic: Only show one section at a time, no scroll
         const navLinks = Array.from(document.querySelectorAll('nav .links a'));
         const sections = Array.from(document.querySelectorAll('.main-section'));
+        
+        let isTransitioning = false;
+        
         function showSection(id) {
-            sections.forEach(sec => {
-                if (sec.id === id) {
-                    sec.classList.add('active');
-                } else {
+            if (isTransitioning) return;
+            isTransitioning = true;
+            
+            const currentSection = document.querySelector('.main-section.active');
+            const nextSection = document.getElementById(id);
+            
+            if (currentSection) {
+                currentSection.style.opacity = '0';
+                currentSection.style.transform = 'scale(0.95)';
+            }
+            
+            setTimeout(() => {
+                sections.forEach(sec => {
                     sec.classList.remove('active');
-                }
-            });
-            navLinks.forEach(a => {
-                if (a.getAttribute('href') === '#' + id) {
-                    a.classList.add('active');
-                } else {
-                    a.classList.remove('active');
-                }
-            });
+                    sec.style.opacity = '0';
+                    sec.style.transform = 'scale(0.95)';
+                    sec.style.display = 'none';
+                });
+
+                nextSection.classList.add('active');
+                nextSection.style.display = 'flex';
+                nextSection.style.opacity = '1';
+                nextSection.style.transform = 'scale(1)';
+
+                navLinks.forEach(a => {
+                    if (a.getAttribute('href') === '#' + id) {
+                        a.classList.add('active');
+                    } else {
+                        a.classList.remove('active');
+                    }
+                });
+
+                isTransitioning = false;
+            }, 300);
         }
+        
         navLinks.forEach(link => {
             link.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -579,6 +606,7 @@
                 showSection(id);
             });
         });
+
         document.addEventListener('keydown', function(e){
             if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
                 const current = navLinks.findIndex(a=>a.classList.contains('active'));
@@ -586,9 +614,10 @@
                 if (next < 0) next = navLinks.length-1;
                 if (next >= navLinks.length) next = 0;
                 navLinks[next].focus();
-                navLinks[next].click();
+                showSection(navLinks[next].getAttribute('href').replace('#',''));
             }
         });
+        
         showSection('hero');
 
         // Favorites carousel
