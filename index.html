@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>My Self Introduction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #9b84ff;
+            --primary-soft: #28294d;
+            --bg: #1d1e26;
+            --bg-grad: linear-gradient(135deg, #1d1e26 0%, #3a406a 100%);
+            --text: #f5f8fa;
+            --text-soft: #a5a8b9;
+            --card-bg: #23253a;
+            --nav-bg: #23253a;
+            --border: #23253a;
+            --icon: #9b84ff;
+            --shadow: 0 5px 32px 0 rgba(60,60,90,0.13);
+            --shadow-hover: 0 8px 32px 0 rgba(70,70,150,0.18);
+            --glass: rgba(40,41,77,0.45);
+            --blur: 12px;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            font-size: 18px;
+            min-height: 100vh;
+            color: var(--text);
+            background: var(--bg-grad);
+            letter-spacing: 0.2px;
+            transition: background 0.4s, color 0.3s;
+            overflow: hidden;
+        }
+
+        ::selection { background: var(--primary-soft); }
+        a { color: inherit; text-decoration: none; }
+        
+        nav {
+            position: fixed;
+            top: 0; 
+            left: 0; 
+            width: 100vw; 
+            z-index: 20;
+            background: var(--nav-bg);
+            box-shadow: 0 2px 18px rgba(0,0,0,0.07);
+            display: flex; 
+            align-items: center; 
+            justify-content: center; /* Center the links */
+            padding: 0.7rem 3.2rem;
+            transition: background 0.2s, box-shadow 0.3s;
+            backdrop-filter: blur(7px);
+            border-bottom: 1.5px solid var(--primary-soft);
+        }
+
+        nav .logo {
+            display: none;
+        }
+
+        nav .links { 
+            display: flex; 
+            gap: 2rem; 
+        }
+
+        nav .links a {
+            display: flex; 
+            align-items: center; 
+            gap: 0.6em;
+            font-size: 1.07rem; 
+            padding: 0.44em 0.98em; 
+            border-radius: 30px;
+            cursor: pointer; 
+            transition: background 0.25s cubic-bezier(.65,.05,.36,1), color 0.18s, transform 0.2s;
+            font-weight: 600;
+            position: relative;
+            outline: none;
+            border: none;
+            background: none;
+            box-shadow: none;
+        }
+
+        nav .links a.active, nav .links a:hover {
+            background: var(--primary-soft); color: var(--primary);
+            transform: scale(1.12) translateY(-2px);
+            box-shadow: 0 6px 24px 0 rgba(108,99,255,0.13);
+        }
+
+        nav .links svg { font-size: 1.2em; }
+        nav .links a::after {
+            content: '';
+            display: block;
+            width: 0%;
+            height: 2.4px;
+            background: var(--primary);
+            border-radius: 2px;
+            margin: 0.13em auto 0;
+            transition: width 0.28s cubic-bezier(.68,-0.55,.27,1.55);
+        }
+
+        nav .links a.active::after, nav .links a:hover::after {
+            width: 75%;
+        }
+
+        .main-section {
+            width: 100vw;
+            height: 100vh;
+            overflow: auto;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 0; left: 0;
+            transition: opacity 0.66s cubic-bezier(.65,.05,.36,1);
+            opacity: 0;
+            z-index: 2;
+            background: transparent;
+        }
+
+        .main-section.active {
+            display: flex;
+            opacity: 1;
+            z-index: 2;
+            position: absolute;
+            pointer-events: auto;
+            animation: sectionFadeIn 0.85s cubic-bezier(.72,0,.3,1.36);
+        }
+
+        @keyframes sectionFadeIn {
+            from { opacity: 0; filter: blur(6px) brightness(1.2); }
+            to { opacity: 1; filter: blur(0) brightness(1);}
+        }
+
+        .hero {
+            min-height: 65vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+            text-align: center; padding-top: 3.2rem;
+            flex-direction: column;
+            width: 100vw;
+            height: 100vh;
+            background: transparent;
+            animation: heroBgAnim 7s infinite alternate linear;
+        }
+        
+        @keyframes heroBgAnim {
+            0% { background: radial-gradient(ellipse 70% 45% at 80% 50%, var(--primary-soft) 0%, transparent 100%);}
+            100% { background: radial-gradient(ellipse 60% 60% at 45% 60%, var(--primary-soft) 0%, transparent 100%);}
+        }
+        
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse 60% 40% at 65% 50%, var(--primary-soft) 0%, transparent 100%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-inner { position: relative; z-index: 2; }
+        .hero h1 {
+            font-size: clamp(2.5rem, 7vw, 4.2rem); font-weight: 900; letter-spacing: -1px;
+            margin-bottom: 0.4em;
+            line-height: 1.1;
+            text-shadow: 0 3px 32px rgba(108,99,255,0.22), 0 1px 0 #fff;
+            background: linear-gradient(90deg,var(--primary),#b6a5ff 85%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .hero .accent { color: var(--text); background: none; -webkit-text-fill-color: var(--text); }
+        .hero .tagline {
+            font-size: 1.45rem; color: var(--text-soft); font-weight: 600; margin-bottom: 1.68em;
+            letter-spacing: 0.2px;
+            text-shadow: 0 2px 12px rgba(108,99,255,0.07);
+            animation: taglineFadeIn 1.5s cubic-bezier(.65,.05,.36,1.22);
+        }
+
+        @keyframes taglineFadeIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .about-section {
+            display: flex; justify-content: center; align-items: center; width: 100vw; height: 100vh; background: transparent;
+            position: relative;
+        }
+
+        .about-wrap {
+            display: flex; gap: 2.5em; align-items: center; max-width: 900px;
+            background: var(--glass);
+            box-shadow: 0 7px 32px 0 rgba(108,99,255,0.16);
+            border-radius: 36px; padding: 2.9em 2.5em;
+            backdrop-filter: blur(var(--blur));
+            border: 2.5px solid var(--primary-soft);
+            transition: box-shadow 0.28s, border 0.22s;
+        }
+
+        .about-wrap:hover {
+            box-shadow: 0 14px 48px 0 rgba(108,99,255,0.26);
+            border-color: var(--primary);
+        }
+
+        .about-pic {
+            min-width: 140px; max-width: 168px;
+            filter: drop-shadow(0 3px 22px rgba(108,99,255,0.11));
+            transition: filter 0.2s;
+        }
+
+        .about-pic img {
+            width: 100%; border-radius: 50%; border: 5px solid var(--primary-soft); object-fit: cover;
+            box-shadow: 0 2px 12px rgba(108,99,255,0.13);
+            transition: border 0.2s, transform 0.2s;
+        }
+
+        .about-pic img:hover {
+            border: 6px solid var(--primary);
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        .about-text h2 { font-size: 2.1rem; margin-bottom: 0.3em; color: var(--primary); letter-spacing: 0.5px; }
+        .about-text p { color: var(--text-soft); font-size: 1.15rem; line-height: 1.76; }
+        .section-title { color: var(--primary); text-align: center; font-size: 1.8rem; margin-bottom: 1.7em; letter-spacing: 0.3px;}
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.3em;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2em; 
+        }
+
+        /* Helper class to center grid items for sports section */
+        .grid-center-aligned {
+            display: grid;
+            grid-template-columns: 1fr;
+            justify-items: center;
+            align-items: center;
+        }
+
+        .card {
+            background: var(--glass);
+            border-radius: 26px;
+            box-shadow: 0 6px 26px 0 rgba(108,99,255,0.09);
+            padding: 2.3em 1.6em 1.7em;
+            display: flex; flex-direction: column; align-items: center;
+            transition: box-shadow 0.26s cubic-bezier(.65,.05,.36,1), transform 0.19s cubic-bezier(.68,-0.55,.27,1.55), background 0.2s, border 0.2s;
+            cursor: pointer; position: relative;
+            border: 2px solid var(--primary-soft);
+            will-change: transform, box-shadow;
+            outline: none;
+            overflow: visible;
+        }
+
+        .card .icon {
+            font-size: 2.8em; color: var(--icon); margin-bottom: 0.7em;
+            filter: drop-shadow(0 2px 10px rgba(108,99,255,0.13));
+            transition: color 0.23s, transform 0.22s cubic-bezier(.68,-0.55,.27,1.55);
+        }
+
+        .card .label { font-weight: 700; font-size: 1.21em; margin-bottom: 0.7em; letter-spacing: 0.2px;}
+        .card .desc {
+            text-align: center; font-size: 1.09em; color: var(--text-soft);
+            opacity: 0; transition: opacity 0.31s cubic-bezier(.68,-0.55,.27,1.55), transform 0.22s;
+            pointer-events: none;
+            font-weight: 500;
+            margin-top: 0.2em;
+            transform: translateY(15px);
+        }
+
+        .card:hover, .card:focus {
+            background: var(--card-bg);
+            box-shadow: 0 16px 54px 0 rgba(108,99,255,0.21), 0 2px 18px 0 rgba(108,99,255,0.13);
+            transform: translateY(-7px) scale(1.06) rotate(-1deg);
+            border-color: var(--primary);
+            z-index: 3;
+        }
+
+        .card:hover .icon, .card:focus .icon {
+            color: var(--primary);
+            transform: scale(1.14) rotate(7deg);
+        }
+
+        .card:hover .desc, .card:focus .desc { opacity: 1; transform: translateY(0);}
+
+        .carousel {
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 1.5em; 
+            width: 100%; 
+            margin: 0 auto;
+        }
+
+        .carousel-arrow {
+            background: var(--primary-soft); 
+            border: none; 
+            border-radius: 50%;
+            font-size: 1.6em; 
+            color: var(--primary); 
+            cursor: pointer;
+            width: 2.2em; 
+            height: 2.2em; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            transition: background 0.19s cubic-bezier(.68,-0.55,.27,1.55), color 0.17s;
+            outline: none; 
+            border: 2px solid transparent;
+            box-shadow: 0 2px 10px rgba(108,99,255,0.10);
+        }
+
+        .carousel-arrow:hover, .carousel-arrow:focus {
+            background: var(--primary); 
+            color: #fff; 
+            border: 2px solid var(--primary-soft);
+            transform: scale(1.18) rotate(-7deg);
+            box-shadow: 0 8px 22px rgba(108,99,255,0.13);
+        }
+
+        .carousel-buttons {
+            display: flex;
+            gap: 1.5em; 
+            margin-top: 1em; 
+        }
+        
+        .carousel-slide {
+            background: var(--glass);
+            border-radius: 24px;
+            box-shadow: 0 4px 18px 0 rgba(108,99,255,0.10);
+            min-width: 250px;
+            min-height: 160px;
+            padding: 2em 1.9em;
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+            border: 2px solid var(--primary-soft);
+            transition: box-shadow 0.2s, background 0.2s, border 0.2s;
+            animation: carouselIn 0.6s cubic-bezier(.68,-0.55,.27,2.1);
+        }
+
+        @keyframes carouselIn {
+            from { opacity: 0; transform: translateY(40px) scale(0.97);}
+            to { opacity: 1; transform: translateY(0) scale(1);}
+        }
+
+        .carousel-slide .icon { font-size: 2.5em; margin-bottom: 0.6em; color: var(--icon);
+            filter: drop-shadow(0 2px 10px rgba(108,99,255,0.10));
+            transition: color 0.19s, transform 0.2s;
+        }
+
+        .carousel-slide .slide-title { font-weight: 700; font-size: 1.22em; margin-bottom: 0.45em; }
+        .carousel-slide .desc { color: var(--text-soft); font-size: 1.09em; }
+        .card .rank { font-size: 1em; color: var(--primary); font-weight: 700; letter-spacing: 0.04em;}
+        .card .since { font-size: 0.97em; color: var(--text-soft); margin-top: 0.22em; }
+
+        @media (max-width: 900px) {
+            .about-wrap { flex-direction: column; text-align: center; padding: 1.5em 1.1em; gap: 1.5em; }
+            nav { flex-direction: column; padding: 0.5rem 1rem; }
+            nav .links { gap: 1.2rem; }
+            .grid {
+                /* On smaller screens, switch to a 2x2 grid */
+                grid-template-columns: repeat(2, 1fr);
+                padding: 0 1em; /* Adjust padding for smaller screens */
+            }
+            .grid-center-aligned {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .about-pic { max-width: 110px; }
+            .card, .carousel-slide { padding: 1.4em 0.6em; }
+            .main-section, .hero { padding-top: 2.3rem; }
+        }
+
+        @media (max-width: 600px) {
+            nav { font-size: 0.92em; }
+            .about-wrap { border-radius: 18px;}
+            .card { border-radius: 16px;}
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">🙋‍♂️</div>
+        <div class="links">
+            <a href="#hero" class="nav-link active"><svg width="18" height="18"><use href="#smile"></use></svg> <span>Hero</span></a>
+            <a href="#about" class="nav-link"><svg width="18" height="18"><use href="#user"></use></svg> <span>About Me</span></a>
+            <a href="#hobbies" class="nav-link"><svg width="18" height="18"><use href="#gamepad"></use></svg> <span>Hobbies</span></a>
+            <a href="#favorites" class="nav-link"><svg width="18" height="18"><use href="#heart"></use></svg> <span>Favorites</span></a>
+            <a href="#sports" class="nav-link"><svg width="18" height="18"><use href="#karate"></use></svg> <span>Sports</span></a>
+            <a href="#funfacts" class="nav-link"><svg width="18" height="18"><use href="#star"></use></svg> <span>Fun Facts</span></a>
+        </div>
+    </nav>
+    <svg style="display:none">
+        <symbol id="user" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5Z"/></symbol>
+        <symbol id="gamepad" viewBox="0 0 24 24"><path fill="currentColor" d="M17 7H7a6 6 0 1 0 0 12h10a6 6 0 1 0 0-12ZM9 15H7v-2H5v-2h2V9h2v2h2v2H9Zm6 0a1 1 0 1 1 1-1 1 1 0 0 1-1 1Zm2-2a1 1 0 1 1 1-1 1 1 0 0 1-1 1Z"/></symbol>
+        <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-8-6.33-8-11.5A5.5 5.5 0 0 1 12 4.5a5.5 5.5 0 0 1 8 5.0C20 14.67 12 21 12 21Z"/></symbol>
+        <symbol id="smile" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22A10 10 0 1 1 22 12 10 10 0 0 1 12 22Zm0-18A8 8 0 1 0 20 12 8 8 0 0 0 12 4Zm4 7a1.5 1.5 0 1 1-1.5-1.5A1.5 1.5 0 0 1 16 11Zm-8 0a1.5 1.5 0 1 1 1.5-1.5A1.5 1.5 0 0 1 8 11Zm8.93 3.36A5.92 5.92 0 0 1 12 17a5.92 5.92 0 0 1-4.93-2.64.75.75 0 0 1 .63-1.16.76.76 0 0 1 .63.37A4.42 4.42 0 0 0 12 15a4.42 4.42 0 0 0 3.67-1.43.75.75 0 1 1 1.26.79Z"/></symbol>
+        <symbol id="star" viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+        <symbol id="tv" viewBox="0 0 24 24"><rect fill="currentColor" x="2" y="4" width="20" height="14" rx="3"/><rect fill="currentColor" x="7" y="19" width="10" height="2" rx="1"/></symbol>
+        <symbol id="music" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></symbol>
+        <symbol id="book" viewBox="0 0 24 24"><path fill="currentColor" d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/></symbol>
+        <symbol id="pizza" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2S3 9 3 17a7 7 0 0 0 14 0C21 9 12 2 12 2Zm0 15a3 3 0 1 1 3-3 3 3 0 0 1-3 3Z"/></symbol>
+        <symbol id="film" viewBox="0 0 24 24"><rect fill="currentColor" x="2" y="4" width="20" height="16" rx="2"/><circle fill="currentColor" cx="7" cy="12" r="1.5"/><circle fill="currentColor" cx="17" cy="12" r="1.5"/></symbol>
+        <symbol id="robot" viewBox="0 0 24 24"><rect fill="currentColor" x="4" y="8" width="16" height="8" rx="2"/><rect fill="currentColor" x="7" y="4" width="10" height="4" rx="1"/><circle fill="currentColor" cx="7.5" cy="12" r="1"/><circle fill="currentColor" cx="16.5" cy="12" r="1"/></symbol>
+        <symbol id="globe" viewBox="0 0 24 24"><circle fill="currentColor" cx="12" cy="12" r="10"/><path fill="none" stroke="currentColor" stroke-width="2" d="M2 12h20M12 2c2.5 3.5 2.5 16.5 0 20M4.22 4.22c4.28 3.85 11.28 3.85 15.56 0"/></symbol>
+        <symbol id="paw" viewBox="0 0 24 24"><circle fill="currentColor" cx="5" cy="8" r="2"/><circle fill="currentColor" cx="12" cy="4" r="2"/><circle fill="currentColor" cx="19" cy="8" r="2"/><ellipse fill="currentColor" cx="12" cy="17" rx="7" ry="4"/></symbol>
+        <symbol id="karate" viewBox="0 0 24 24"><path fill="currentColor" d="M18.5 2c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5zm-1.75 6.5l-2.25 3l-1-1.25l-2.5 4L9.25 18l-1.5 1.5l-1.5-1.5l1.5-1.5l1.25-3.5L5 8.75L6.5 7.5l2.5 2.25l1.25-1L12 3.75l2.25 2.25l1.25.5l1 1.75l-1.25 1.75z"/></symbol>
+    </svg>
+    <section class="main-section hero active" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-inner">
+            <h1>Hi, I’m <span class="accent">Ramuel</span> 👋</h1>
+            <div class="tagline">A little space to know more about me</div>
+        </div>
+    </section>
+    <section class="main-section about-section" id="about">
+        <div class="about-wrap">
+            <div class="about-pic">
+                <img src="Ram.jpg" alt="profile"/>
+            </div>
+            <div class="about-text">
+                <h2>About Me</h2>
+                <p>
+                    Hi! I’m Ramuel C. Aguila.<br>
+                    I'm a 19 yrs old only child from Kumintang Ilaya, Batangas City, where I was raised by my loving grandmother. My mother, a solo parent, has shown me incredible strength, while my lola has given me a foundation of unconditional love. My life has been shaped by the power and dedication of these two amazing women. As the saying goes, "A mother's love is a force of nature, and a grandmother's love is its gentle warmth."
+                </p>
+            </div>
+        </div>
+    </section>
+    <section class="main-section" id="hobbies">
+        <div style="width:100vw;">
+            <div class="section-title">My Hobbies</div>
+            <div class="grid">
+                <div class="card" tabindex="0">
+                    <div class="icon"><svg width="36" height="36"><use href="#tv"/></svg></div>
+                    <div class="label">Watching Kdrama & Anime</div>
+                    <div class="desc">I enjoy watching Korean dramas and anime series in my free time.</div>
+                </div>
+                <div class="card" tabindex="0">
+                    <div class="icon"><svg width="36" height="36"><use href="#gamepad"/></svg></div>
+                    <div class="label">Gaming</div>
+                    <div class="desc">Video games are my way to relax, and have fun with my friends.</div>
+                </div>
+                <div class="card" tabindex="0">
+                    <div class="icon"><svg width="36" height="36"><use href="#music"/></svg></div>
+                    <div class="label">Music</div>
+                    <div class="desc">I enjoy listening to music because it calms my mind.</div>
+                </div>
+                <div class="card" tabindex="0">
+                    <div class="icon"><svg width="36" height="36"><use href="#book"/></svg></div>
+                    <div class="label">Programming</div>
+                    <div class="desc">I love learning and create things with code!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="main-section" id="favorites">
+        <div style="width:100vw;">
+            <div class="section-title">Favorite Things & Food</div>
+            <div class="carousel">
+                <div class="carousel-slide" id="fav-slide"></div>
+                <div class="carousel-buttons">
+                    <button class="carousel-arrow" id="fav-prev" tabindex="0">&larr;</button>
+                    <button class="carousel-arrow" id="fav-next" tabindex="0">&rarr;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="main-section" id="sports">
+        <div style="width:100vw;">
+            <div class="section-title">Sports</div>
+            <div class="grid grid-center-aligned">
+                <div class="card" tabindex="0">
+                    <div class="icon"><svg width="36" height="36"><use href="#karate"/></svg></div>
+                    <div class="label">Karate</div>
+                    <div class="rank">Senior Orange Belt</div>
+                    <div class="since">2018</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="main-section" id="funfacts">
+        <div style="width:100vw;">
+            <div class="section-title">Fun Facts</div>
+            <div class="grid">
+                <div class="card" tabindex="0">
+                    <div class="icon"><svg width="34" height="34"><use href="#robot"/></svg></div>
+                    <div class="label">Tech Lover</div>
+                    <div class="desc">I built my first portfolio website at age 12!</div>
+                </div>
+                <div class="card" tabindex="0">
+                    <div class="icon"><svg width="34" height="34"><use href="#globe"/></svg></div>
+                    <div class="label">Language</div>
+                    <div class="desc">I can speak 2 languages. Filipino & English</div>
+                </div>
+                <div class="card" tabindex="0">
+                    <div class="icon"><svg width="34" height="34"><use href="#paw"/></svg></div>
+                    <div class="label">Pets</div>
+                    <div class="desc">I talk to my pets like they understand me</div>
+                </div>
+                <div class="card" tabindex="0">
+                    <div class="icon"><svg width="34" height="34"><use href="#tv"/></svg></div>
+                    <div class="label">Watching</div>
+                    <div class="desc">When i'm sad or feeling stressed, my coping mechanism is to watch Kdrama</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <canvas id="bg-particles" style="position:fixed;z-index:0;top:0;left:0;pointer-events:none;width:100vw;height:100vh;"></canvas>
+    <script>
+        // Animated background particles
+        (function() {
+            const canvas = document.getElementById("bg-particles");
+            if (!canvas) return;
+            let w = window.innerWidth, h = window.innerHeight;
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            let particles = [];
+            function Particle() {
+                this.x = Math.random() * w;
+                this.y = Math.random() * h;
+                this.r = Math.random() * 2 + 1;
+                this.dx = (Math.random() - 0.5) * 0.22;
+                this.dy = (Math.random() - 0.5) * 0.22;
+                this.o = Math.random() * 0.14 + 0.07;
+            }
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--primary');
+                for (let i = 0; i < particles.length; i++) {
+                    ctx.globalAlpha = particles[i].o;
+                    ctx.beginPath();
+                    ctx.arc(particles[i].x, particles[i].y, particles[i].r, 0, Math.PI * 2);
+                    ctx.fill();
+                    particles[i].x += particles[i].dx;
+                    particles[i].y += particles[i].dy;
+                    if (particles[i].x < 0 || particles[i].x > w) particles[i].dx *= -1;
+                    if (particles[i].y < 0 || particles[i].y > h) particles[i].dy *= -1;
+                }
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(draw);
+            }
+            function init() {
+                w = window.innerWidth; h = window.innerHeight;
+                canvas.width = w; canvas.height = h;
+                particles = [];
+                for (let i = 0; i < Math.max(45, Math.floor(w * h / 12000)); i++) particles.push(new Particle());
+            }
+            window.addEventListener('resize', init);
+            init(); draw();
+        })();
+
+        // Section navigation logic: Only show one section at a time, no scroll
+        const navLinks = Array.from(document.querySelectorAll('nav .links a'));
+        const sections = Array.from(document.querySelectorAll('.main-section'));
+        function showSection(id) {
+            sections.forEach(sec => {
+                if (sec.id === id) {
+                    sec.classList.add('active');
+                } else {
+                    sec.classList.remove('active');
+                }
+            });
+            navLinks.forEach(a => {
+                if (a.getAttribute('href') === '#' + id) {
+                    a.classList.add('active');
+                } else {
+                    a.classList.remove('active');
+                }
+            });
+        }
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const id = this.getAttribute('href').replace('#','');
+                showSection(id);
+            });
+        });
+        document.addEventListener('keydown', function(e){
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                const current = navLinks.findIndex(a=>a.classList.contains('active'));
+                let next = current + (e.key === 'ArrowRight' ? 1 : -1);
+                if (next < 0) next = navLinks.length-1;
+                if (next >= navLinks.length) next = 0;
+                navLinks[next].focus();
+                navLinks[next].click();
+            }
+        });
+        showSection('hero');
+
+        // Favorites carousel
+        const favSlides = [
+            { icon: '<svg width="34" height="34"><use href="#pizza"/></svg>', title: "Favorite Food", desc: "🍲 Sinigang, 🍛 Caldereta, 🍫 Chocolate, 🍦 Ice Cream" },
+            { icon: '<svg width="34" height="34"><use href="#film"/></svg>', title: "Favorite Movies", desc: "Kpop: Demon Hunters, 20th Century Girl , Marvel movies, Studio Ghibli films" },
+            { icon: '<svg width="34" height="34"><use href="#music"/></svg>', title: "Favorite Music", desc: "Lo-fi, OPM, K-Pop" },
+        ];
+        let favIdx = 0;
+        function renderFavSlide() {
+            const slide = favSlides[favIdx];
+            const slideDiv = document.getElementById('fav-slide');
+            slideDiv.animate([
+                { opacity: 0, transform: 'translateY(18px) scale(0.97)' },
+                { opacity: 1, transform: 'translateY(0) scale(1)' }
+            ], { duration: 390, fill: 'forwards', easing: 'cubic-bezier(.68,-0.55,.27,1.55)' });
+            setTimeout(() => {
+                slideDiv.innerHTML =
+                    '<div class="icon">'+slide.icon+'</div>'+
+                    '<div class="slide-title">'+slide.title+'</div>'+
+                    '<div class="desc">'+slide.desc+'</div>';
+            }, 100);
+        }
+        document.getElementById('fav-prev').onclick = ()=>{
+            favIdx = (favIdx-1+favSlides.length)%favSlides.length; renderFavSlide();
+        };
+        document.getElementById('fav-next').onclick = ()=>{
+            favIdx = (favIdx+1)%favSlides.length; renderFavSlide();
+        };
+        renderFavSlide();
+    </script>
+</body>
+</html>
